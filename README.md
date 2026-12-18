@@ -18,7 +18,6 @@ run                            docker run
 ```
 > make run
 docker run --rm -it alpinelocale
-~ # su - root
 efcf6476b24a:~# cal
      3月 2022
 日 月 火 水 木 金 土

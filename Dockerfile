@@ -26,4 +26,4 @@ RUN	   cd musl-locales-master \
 	&& cmake -DLOCALE_PROFILE=OFF -D CMAKE_INSTALL_PREFIX:PATH=/usr . && make \
 	&& cp musl-po/ja_JP.UTF-8 /usr/share/i18n/locales/musl
 
-CMD ["/bin/sh"]
+CMD ["/bin/sh", "-l"]
