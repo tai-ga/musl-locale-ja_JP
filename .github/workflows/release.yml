@@ -25,7 +25,8 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" ja_JP-UTF-8_amd64.zip \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Release $GITHUB_REF_NAME"
+            --title "Release $GITHUB_REF_NAME" \
+            --generate-notes
   slack-notify:
     if: always()
     needs: [releaser]
