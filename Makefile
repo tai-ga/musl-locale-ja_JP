@@ -14,7 +14,12 @@ build: ## docker build ja_JP.UTF-8
 run: ## docker run
 	docker run --rm -it $(DOCKER_BUILD_IMG)
 
+clean: ## remove ja_JP.UTF-8 and the docker image
+	rm -f $(notdir $(LOCALE_FILE))
+	docker rm -f $(DOCKER_RUN_NAME)
+	docker image rm -f $(DOCKER_BUILD_IMG)
+
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
-.PHONY: all build run help
+.PHONY: all build run clean help
