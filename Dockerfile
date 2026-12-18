@@ -1,8 +1,8 @@
 FROM alpine:latest
 
 WORKDIR /root
-ENV MUSL_LOCALE_DEPS cmake make musl-dev gcc gettext-dev libintl tzdata musl-locales
-ENV MUSL_LOCPATH /usr/share/i18n/locales/musl
+ENV MUSL_LOCALE_DEPS="cmake make musl-dev gcc gettext-dev libintl tzdata musl-locales"
+ENV MUSL_LOCPATH=/usr/share/i18n/locales/musl
 
 RUN    apk add --no-cache $MUSL_LOCALE_DEPS \
 	&& cp /usr/share/zoneinfo/Asia/Tokyo /etc/localtime \
